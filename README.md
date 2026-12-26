@@ -12,9 +12,37 @@ A Claude skill that turns lecture slides, textbook chapters, recitations or home
 
 *Lecto-* comes from Latin *lectus*, "read", the same root as *lecture*.
 
-Lectoprint Pro is the learning-focused sibling of **Lectoprint**. Lectoprint builds study notes, quick reviews and question banks; Lectoprint Pro has no quick reviews and no generated question drills. It explains every topic and solves the questions the source already has. Looking for study notes or a question bank? See the [Lectoprint README](https://github.com/yavuzmeteafsar/lectoprint#readme).
+![Lectoprint Pro sample pages](docs/preview.png)
 
-## Two modes
+## Lectoprint or Lectoprint Pro?
+
+Lectoprint Pro is the learning-focused sibling of [Lectoprint](https://github.com/yavuzmeteafsar/lectoprint). Both read the same material and keep the same source discipline; they differ in what the PDF is for.
+
+| | [Lectoprint](https://github.com/yavuzmeteafsar/lectoprint) | Lectoprint Pro |
+|---|---|---|
+| Goal | Revise and test yourself | Understand the topic |
+| Output | Full notes, quick review or question bank | Learning or Recitation |
+| After each topic | Check Yourself: Definition · T/F · MC | Plain-words explanation, then the source's own questions solved |
+| Questions | Generated to fixed counts | Only the source's questions; at most one or two labelled originals where a topic has none |
+| Answers | Listed after the questions | Answer first, then why it is the answer |
+| Homework and recitations | Treated as source material | Question by question: answer, steps, theory, likely exam variants |
+| Pick it when | The exam is close and you want practice | You are learning the topic or working through a problem set |
+
+Both comparisons below are built from the same sample notes on finite automata, so every difference comes from the skill, not from the source.
+
+**The same topic, two endings.** Lectoprint closes the DFA topic with a ten-question check; Lectoprint Pro explains it in plain words and solves a question with the answer first.
+
+![Lectoprint and Lectoprint Pro on the same topic](docs/compare-topic.png)
+
+**The same question, two treatments.** Both work through the subset construction step by step. Lectoprint Pro then adds the theory behind the question, a plain-words picture and the most likely exam variant, solved.
+
+![Lectoprint and Lectoprint Pro on the same question](docs/compare-question.png)
+
+The left-hand pages come from Lectoprint's own [English full-notes sample](https://github.com/yavuzmeteafsar/lectoprint/blob/main/examples/Lectoprint_EN_Full_Notes.pdf).
+
+## What it makes
+
+**Two modes**
 
 | Mode | For | Each section contains |
 |---|---|---|
@@ -23,7 +51,7 @@ Lectoprint Pro is the learning-focused sibling of **Lectoprint**. Lectoprint bui
 
 Learning mode ends with a glossary and key exam points; Recitation mode ends with key exam points.
 
-## Three language modes
+**Three language modes**, built for students in English-medium engineering programmes:
 
 | Mode | Explanations | Source quotes | Questions and answers |
 |---|---|---|---|
@@ -31,15 +59,22 @@ Learning mode ends with a glossary and key exam points; Recitation mode ends wit
 | Hybrid | Turkish | Original English + Turkish translation | English, as in the exam |
 | Turkish | Turkish | Turkish | Turkish |
 
-## What sets it apart
+**What sets it apart**
 
 - **Answer first.** Every question shows the complete answer before the reasoning, then explains why it is the answer.
-- **Plain words, clearly labelled.** Each topic gets an everyday explanation, tagged "not in the source", with a line on where the analogy stops being true and a reminder to write the formal definition in the exam.
-- **Source discipline.** Definitions and question texts are quoted verbatim with their slide or page. Anything not in the source is labelled Original question or Assumption.
-- **Source mistakes are flagged.** Typos, wrong values or official answers that do not answer their question are quoted as they are, then corrected in a warning box.
-- **Figures stay in.** Automata, state diagrams and networks are redrawn exactly; everything else is cropped from the source.
-- **Every calculation is checked by a script** before it goes into the PDF.
-- Real maths (LaTeX-style formulas) and syntax highlighting for Python, Java, C, C++, JavaScript, SQL, Bash, MATLAB, Verilog and VHDL.
+- **Plain words, clearly labelled.** Each topic gets an everyday explanation, tagged *not in the source*, with a line on where the analogy stops being true and a reminder to write the formal definition in the exam.
+- **Source discipline**: definitions and question texts are quoted verbatim with their slide or page; anything not in the source is labelled *Original question* or *Assumption*.
+- **Source mistakes are flagged**: typos, wrong values or official answers that do not answer their question are quoted as they are, then corrected in a warning box.
+- **Figures stay in**: automata, state diagrams and networks are redrawn exactly; everything else is cropped from the source.
+- **Real maths and code**: LaTeX-style formulas, and syntax highlighting for Python, Java, C, C++, JavaScript, SQL, Bash, MATLAB, Verilog and VHDL.
+- Every calculation in the PDF is **checked by a script** before it goes in.
+
+## Samples
+
+Both are generated from the same original sample notes on finite automata that Lectoprint's samples use:
+
+- [English · Learning](examples/LectoprintPro_EN_Learning.pdf)
+- [Hybrid · Recitation](examples/LectoprintPro_Hybrid_Recitation.pdf)
 
 ## Install on claude.ai
 
@@ -48,13 +83,9 @@ Learning mode ends with a glossary and key exam points; Recitation mode ends wit
 3. Code execution must be on (**Settings → Capabilities** on individual plans; an owner enables it for Team and Enterprise).
 
 > [!IMPORTANT]
-> Upload the zip itself, not the `SKILL.md` inside it and not an unpacked folder. The skill needs both `SKILL.md` and `scripts/doc_builder.py`; with `SKILL.md` alone it cannot build PDFs and will ask you to reinstall. Safari can unzip downloads automatically: if you end up with a `lectoprint-pro` folder instead of `lectoprint-pro.zip`, download it again or turn off "Open safe files after downloading".
+> Upload **the zip itself**, not the SKILL.md inside it and not an unpacked folder. The skill needs both `SKILL.md` and `scripts/doc_builder.py`; with SKILL.md alone it cannot build PDFs and will ask you to reinstall. Safari can unzip downloads automatically: if you end up with a `lectoprint-pro` folder instead of `lectoprint-pro.zip`, download it again or turn off "Open safe files after downloading".
 
-To build the zip yourself, from the repository root:
-
-```
-zip -r lectoprint-pro.zip lectoprint-pro -x "*.DS_Store"
-```
+To build the zip yourself: `python3 tools/package.py` writes `dist/lectoprint-pro.zip`.
 
 ## Use
 
@@ -69,11 +100,28 @@ Lectoprint Pro asks up to three short questions first (mode, language, figures) 
 ## Repository layout
 
 ```
-lectoprint-pro/              the skill (this folder is what goes into the zip)
-  SKILL.md                   instructions Claude follows
-  scripts/doc_builder.py     PDF builder (ReportLab)
-docs/logo.svg                logo
+lectoprint-pro/            the skill (this folder is what goes into the zip)
+  SKILL.md                 instructions Claude follows
+  scripts/doc_builder.py   PDF builder (ReportLab)
+examples/                  sample PDFs
+  src/                     the scripts that build them, and verify.py for their automata
+docs/                      logo, preview and comparison images
+tests/check_pdf.py         font, language and structure checks
+tools/package.py           builds dist/lectoprint-pro.zip
 ```
+
+## Development
+
+```
+pip install reportlab matplotlib
+sudo apt-get install poppler-utils fonts-dejavu-core
+python3 examples/src/verify.py
+python3 examples/src/build_en_learning.py
+python3 examples/src/build_hybrid_recitation.py
+python3 tests/check_pdf.py examples/LectoprintPro_EN_Learning.pdf:en:4 examples/LectoprintPro_Hybrid_Recitation.pdf:hybrid:3
+```
+
+The number after the language is the expected count of plain-words boxes.
 
 ## License
 
@@ -89,9 +137,35 @@ Ders slaytlarını, kitap bölümlerini, recitation'ları ya da ödev setlerini 
 
 *Lecto-*, Latince "okunmuş" anlamına gelen *lectus*'tan gelir; *lecture* kelimesiyle aynı köktür.
 
-Lectoprint Pro, **Lectoprint**'in öğrenmeye odaklanan kardeşidir. Lectoprint çalışma notu, hızlı tekrar ve soru bankası üretir; Lectoprint Pro'da hızlı tekrar ve üretilmiş soru setleri yoktur. Her konuyu anlatır ve kaynağın zaten sorduğu soruları çözer. Çalışma notu ya da soru bankası mı arıyorsun? [Lectoprint README](https://github.com/yavuzmeteafsar/lectoprint#readme)'sine bak.
+### Lectoprint mi, Lectoprint Pro mu?
 
-### İki mod
+Lectoprint Pro, [Lectoprint](https://github.com/yavuzmeteafsar/lectoprint)'in öğrenmeye odaklanan kardeşidir. İkisi de aynı materyali okur ve aynı kaynak disiplinine uyar; farkları PDF'in ne için olduğundadır.
+
+| | [Lectoprint](https://github.com/yavuzmeteafsar/lectoprint) | Lectoprint Pro |
+|---|---|---|
+| Amaç | Tekrar etmek ve kendini test etmek | Konuyu anlamak |
+| Çıktı | Tam konu anlatımı, hızlı tekrar ya da soru bankası | Learning ya da Recitation |
+| Her konudan sonra | Kendini Test Et: Tanım · D/Y · ÇS | Basit anlatım, ardından kaynağın kendi sorularının çözümü |
+| Sorular | Sabit sayılara göre üretilir | Yalnızca kaynağın soruları; sorusu olmayan konuda en fazla bir iki etiketli özgün soru |
+| Cevaplar | Sorulardan sonra listelenir | Önce cevap, sonra neden o cevap olduğu |
+| Ödev ve recitation'lar | Kaynak materyal olarak işlenir | Soru soru: cevap, adımlar, teori, sınavda olası varyantlar |
+| Ne zaman seçilir | Sınav yakın ve pratik istiyorsan | Konuyu öğreniyorsan ya da bir problem setini çözüyorsan |
+
+Aşağıdaki iki karşılaştırma da sonlu otomatlarla ilgili aynı örnek notlardan üretildi; yani her fark kaynaktan değil, skill'den geliyor.
+
+**Aynı konu, iki farklı bitiş.** Lectoprint DFA konusunu on soruluk bir testle kapatıyor; Lectoprint Pro konuyu basit anlatımla açıklıyor ve bir soruyu önce cevabı vererek çözüyor.
+
+![Aynı konuda Lectoprint ve Lectoprint Pro](docs/compare-topic.png)
+
+**Aynı soru, iki farklı işleyiş.** İkisi de subset construction'ı adım adım çözüyor. Lectoprint Pro ardından sorunun arkasındaki teoriyi, basit bir anlatımı ve sınavda en olası varyantı çözümüyle ekliyor.
+
+![Aynı soruda Lectoprint ve Lectoprint Pro](docs/compare-question.png)
+
+Soldaki sayfalar Lectoprint'in kendi [İngilizce tam konu anlatımı örneğinden](https://github.com/yavuzmeteafsar/lectoprint/blob/main/examples/Lectoprint_EN_Full_Notes.pdf) alındı.
+
+### Ne üretir?
+
+**İki mod**
 
 | Mod | Ne için | Her bölümde |
 |---|---|---|
@@ -100,7 +174,7 @@ Lectoprint Pro, **Lectoprint**'in öğrenmeye odaklanan kardeşidir. Lectoprint 
 
 Learning modu tanım sözlüğü ve sınav kritik noktalarıyla, Recitation modu sınav kritik noktalarıyla biter.
 
-### Üç dil modu
+**Üç dil modu**, İngilizce eğitim veren mühendislik bölümlerindeki öğrenciler için:
 
 | Mod | Açıklamalar | Kaynak alıntıları | Sorular ve cevaplar |
 |---|---|---|---|
@@ -108,15 +182,22 @@ Learning modu tanım sözlüğü ve sınav kritik noktalarıyla, Recitation modu
 | Hibrit | Türkçe | İngilizce orijinal + Türkçe çeviri | Sınavdaki gibi İngilizce |
 | Türkçe | Türkçe | Türkçe | Türkçe |
 
-### Farkı ne?
+**Farkı ne?**
 
 - **Önce cevap.** Her soruda önce tam cevap gelir, sonra neden o cevap olduğu açıklanır.
-- **Basit anlatım, açıkça etiketli.** Her konunun günlük hayattan bir anlatımı vardır; "kaynakta yok" etiketiyle, benzetmenin nerede bozulduğunu söyleyen bir satırla ve sınavda resmi tanımı yazma hatırlatmasıyla.
-- **Kaynak disiplini.** Tanımlar ve soru metinleri slayt ya da sayfa numarasıyla birebir alıntılanır. Kaynakta olmayan her şey Özgün soru ya da Varsayım olarak etiketlenir.
-- **Kaynak hataları işaretlenir.** Yazım hataları, yanlış değerler ya da sorusunu cevaplamayan resmi cevaplar olduğu gibi alıntılanır, sonra bir uyarı kutusunda düzeltilir.
-- **Şekiller kaybolmaz.** Otomatlar, durum diyagramları ve ağlar birebir yeniden çizilir; geri kalan her şey kaynaktan kırpılır.
-- **PDF'e giren her hesap önce bir script ile doğrulanır.**
-- Gerçek matematik (LaTeX tarzı formüller) ve Python, Java, C, C++, JavaScript, SQL, Bash, MATLAB, Verilog ile VHDL için kod renklendirme.
+- **Basit anlatım, açıkça etiketli.** Her konunun günlük hayattan bir anlatımı vardır; *kaynakta yok* etiketiyle, benzetmenin nerede bozulduğunu söyleyen bir satırla ve sınavda resmi tanımı yazma hatırlatmasıyla.
+- **Kaynak disiplini**: tanımlar ve soru metinleri slayt ya da sayfa numarasıyla birebir alıntılanır; kaynakta olmayan her şey *Özgün soru* ya da *Varsayım* olarak etiketlenir.
+- **Kaynak hataları işaretlenir**: yazım hataları, yanlış değerler ya da sorusunu cevaplamayan resmi cevaplar olduğu gibi alıntılanır, sonra bir uyarı kutusunda düzeltilir.
+- **Şekiller kaybolmaz**: otomatlar, durum diyagramları ve ağlar birebir yeniden çizilir; geri kalan her şey kaynaktan kırpılır.
+- **Gerçek matematik ve kod**: LaTeX tarzı formüller ve Python, Java, C, C++, JavaScript, SQL, Bash, MATLAB, Verilog ile VHDL için kod renklendirme.
+- PDF'e giren her hesap önce **bir script ile doğrulanır**.
+
+### Örnekler
+
+İkisi de Lectoprint örneklerinin kullandığı, sonlu otomatlarla ilgili aynı özgün örnek notlardan üretildi:
+
+- [İngilizce · Learning](examples/LectoprintPro_EN_Learning.pdf)
+- [Hibrit · Recitation](examples/LectoprintPro_Hybrid_Recitation.pdf)
 
 ### claude.ai'ye kurulum
 
@@ -125,13 +206,9 @@ Learning modu tanım sözlüğü ve sınav kritik noktalarıyla, Recitation modu
 3. Kod çalıştırma (code execution) açık olmalı (bireysel planlarda **Settings → Capabilities**; Team ve Enterprise'da yönetici açar).
 
 > [!IMPORTANT]
-> İçindeki `SKILL.md`'yi ya da açılmış klasörü değil, zip'in kendisini yükle. Skill'in hem `SKILL.md`'ye hem `scripts/doc_builder.py`'ye ihtiyacı var; yalnızca `SKILL.md` ile PDF üretemez ve yeniden kurmanı ister. Safari indirilen zip'leri otomatik açabilir: `lectoprint-pro.zip` yerine bir `lectoprint-pro` klasörü görürsen dosyayı tekrar indir ya da "İndirdikten sonra güvenli dosyaları aç" ayarını kapat.
+> İçindeki SKILL.md'yi ya da açılmış klasörü değil, **zip'in kendisini** yükle. Skill'in hem `SKILL.md`'ye hem `scripts/doc_builder.py`'ye ihtiyacı var; yalnızca SKILL.md ile PDF üretemez ve yeniden kurmanı ister. Safari indirilen zip'leri otomatik açabilir: `lectoprint-pro.zip` yerine bir `lectoprint-pro` klasörü görürsen dosyayı tekrar indir ya da "İndirdikten sonra güvenli dosyaları aç" ayarını kapat.
 
-Zip'i kendin oluşturmak için repo kökünde:
-
-```
-zip -r lectoprint-pro.zip lectoprint-pro -x "*.DS_Store"
-```
+Zip'i kendin oluşturmak için: `python3 tools/package.py` komutu `dist/lectoprint-pro.zip` dosyasını yazar.
 
 ### Kullanım
 
@@ -146,11 +223,28 @@ Lectoprint Pro önce en fazla üç kısa soru sorar (mod, dil, şekiller) ve ist
 ### Repo yapısı
 
 ```
-lectoprint-pro/              skill'in kendisi (zip'e giren klasör)
-  SKILL.md                   Claude'un uyduğu talimatlar
-  scripts/doc_builder.py     PDF oluşturucu (ReportLab)
-docs/logo.svg                logo
+lectoprint-pro/            skill'in kendisi (zip'e giren klasör)
+  SKILL.md                 Claude'un uyduğu talimatlar
+  scripts/doc_builder.py   PDF oluşturucu (ReportLab)
+examples/                  örnek PDF'ler
+  src/                     onları üreten script'ler ve otomatları doğrulayan verify.py
+docs/                      logo, önizleme ve karşılaştırma görselleri
+tests/check_pdf.py         font, dil ve yapı kontrolleri
+tools/package.py           dist/lectoprint-pro.zip dosyasını oluşturur
 ```
+
+### Geliştirme
+
+```
+pip install reportlab matplotlib
+sudo apt-get install poppler-utils fonts-dejavu-core
+python3 examples/src/verify.py
+python3 examples/src/build_en_learning.py
+python3 examples/src/build_hybrid_recitation.py
+python3 tests/check_pdf.py examples/LectoprintPro_EN_Learning.pdf:en:4 examples/LectoprintPro_Hybrid_Recitation.pdf:hybrid:3
+```
+
+Dilden sonraki sayı, beklenen basit anlatım kutusu sayısıdır.
 
 ### Lisans
 
