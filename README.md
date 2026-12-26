@@ -1,14 +1,18 @@
-# Lectoprint Pro
+<p align="center"><img src="docs/logo.svg" width="128" alt="Lectoprint Pro logo"></p>
 
-**Understand the topic, not just the slides.**
+<h1 align="center">Lectoprint Pro</h1>
 
-[English](#english) · [Türkçe](#türkçe)
+<p align="center"><b>Understand the topic, not just the slides.</b></p>
+
+<p align="center"><a href="#english">English</a> · <a href="#turkce">Türkçe</a></p>
 
 <a id="english"></a>
 
 A Claude skill that turns lecture slides, textbook chapters, recitations or homework sets into a printable PDF whose only job is to make a topic understood.
 
-Lectoprint Pro is the learning-focused sibling of [Lectoprint](https://github.com/yavuzmeteafsar/lectoprint). Lectoprint builds study notes, quick reviews and question banks; Lectoprint Pro has no quick reviews and no generated question drills. It explains every topic and solves the questions the source already has.
+*Lecto-* comes from Latin *lectus*, "read", the same root as *lecture*.
+
+Lectoprint Pro is the learning-focused sibling of **Lectoprint**. Lectoprint builds study notes, quick reviews and question banks; Lectoprint Pro has no quick reviews and no generated question drills. It explains every topic and solves the questions the source already has. Looking for study notes or a question bank? See the [Lectoprint README](https://github.com/yavuzmeteafsar/lectoprint#readme).
 
 ## Two modes
 
@@ -39,9 +43,9 @@ Learning mode ends with a glossary and key exam points; Recitation mode ends wit
 
 ## Install on claude.ai
 
-1. Download **lectoprint-pro.zip** from the [latest release](https://github.com/yavuzmeteafsar/lectoprint-pro/releases/latest). Do not use the "Source code" downloads; they contain the whole repository.
+1. Download [`lectoprint-pro.zip`](https://github.com/yavuzmeteafsar/lectoprint-pro/releases/latest/download/lectoprint-pro.zip) from the latest release. Do not use the "Source code" downloads; they contain the whole repository.
 2. In Claude, go to **Customize → Skills**, click **+**, choose **Create skill → Upload a skill**, and upload the zip.
-3. Code execution must be on (Settings → Capabilities on individual plans; an owner enables it for Team and Enterprise).
+3. Code execution must be on (**Settings → Capabilities** on individual plans; an owner enables it for Team and Enterprise).
 
 > [!IMPORTANT]
 > Upload the zip itself, not the `SKILL.md` inside it and not an unpacked folder. The skill needs both `SKILL.md` and `scripts/doc_builder.py`; with `SKILL.md` alone it cannot build PDFs and will ask you to reinstall. Safari can unzip downloads automatically: if you end up with a `lectoprint-pro` folder instead of `lectoprint-pro.zip`, download it again or turn off "Open safe files after downloading".
@@ -68,21 +72,24 @@ Lectoprint Pro asks up to three short questions first (mode, language, figures) 
 lectoprint-pro/              the skill (this folder is what goes into the zip)
   SKILL.md                   instructions Claude follows
   scripts/doc_builder.py     PDF builder (ReportLab)
+docs/logo.svg                logo
 ```
 
 ## License
 
-MIT. The PDFs use the DejaVu fonts installed on the system; they are not bundled and are covered by their own license.
+[MIT](LICENSE). The PDFs use the DejaVu fonts installed on the system; they are not bundled and are covered by their own [license](https://dejavu-fonts.github.io/License.html).
 
 ---
 
-<a id="türkçe"></a>
+<a id="turkce"></a>
 
 ## Türkçe
 
 Ders slaytlarını, kitap bölümlerini, recitation'ları ya da ödev setlerini tek amacı bir konuyu anlatmak olan, basılabilir bir PDF'e çeviren bir Claude skill'i.
 
-Lectoprint Pro, [Lectoprint](https://github.com/yavuzmeteafsar/lectoprint)'in öğrenmeye odaklanan kardeşidir. Lectoprint çalışma notu, hızlı tekrar ve soru bankası üretir; Lectoprint Pro'da hızlı tekrar ve üretilmiş soru setleri yoktur. Her konuyu anlatır ve kaynağın zaten sorduğu soruları çözer.
+*Lecto-*, Latince "okunmuş" anlamına gelen *lectus*'tan gelir; *lecture* kelimesiyle aynı köktür.
+
+Lectoprint Pro, **Lectoprint**'in öğrenmeye odaklanan kardeşidir. Lectoprint çalışma notu, hızlı tekrar ve soru bankası üretir; Lectoprint Pro'da hızlı tekrar ve üretilmiş soru setleri yoktur. Her konuyu anlatır ve kaynağın zaten sorduğu soruları çözer. Çalışma notu ya da soru bankası mı arıyorsun? [Lectoprint README](https://github.com/yavuzmeteafsar/lectoprint#readme)'sine bak.
 
 ### İki mod
 
@@ -113,9 +120,9 @@ Learning modu tanım sözlüğü ve sınav kritik noktalarıyla, Recitation modu
 
 ### claude.ai'ye kurulum
 
-1. [Son sürümden](https://github.com/yavuzmeteafsar/lectoprint-pro/releases/latest) **lectoprint-pro.zip**'i indir. "Source code" dosyalarını kullanma; onların içinde bütün repo var.
+1. Son sürümden [`lectoprint-pro.zip`](https://github.com/yavuzmeteafsar/lectoprint-pro/releases/latest/download/lectoprint-pro.zip)'i indir. "Source code" dosyalarını kullanma; onların içinde bütün repo var.
 2. Claude'da **Customize → Skills**'e git, **+**'ya tıkla, **Create skill → Upload a skill**'i seç ve zip'i yükle.
-3. Kod çalıştırma (code execution) açık olmalı (bireysel planlarda Settings → Capabilities; Team ve Enterprise'da yönetici açar).
+3. Kod çalıştırma (code execution) açık olmalı (bireysel planlarda **Settings → Capabilities**; Team ve Enterprise'da yönetici açar).
 
 > [!IMPORTANT]
 > İçindeki `SKILL.md`'yi ya da açılmış klasörü değil, zip'in kendisini yükle. Skill'in hem `SKILL.md`'ye hem `scripts/doc_builder.py`'ye ihtiyacı var; yalnızca `SKILL.md` ile PDF üretemez ve yeniden kurmanı ister. Safari indirilen zip'leri otomatik açabilir: `lectoprint-pro.zip` yerine bir `lectoprint-pro` klasörü görürsen dosyayı tekrar indir ya da "İndirdikten sonra güvenli dosyaları aç" ayarını kapat.
@@ -142,8 +149,9 @@ Lectoprint Pro önce en fazla üç kısa soru sorar (mod, dil, şekiller) ve ist
 lectoprint-pro/              skill'in kendisi (zip'e giren klasör)
   SKILL.md                   Claude'un uyduğu talimatlar
   scripts/doc_builder.py     PDF oluşturucu (ReportLab)
+docs/logo.svg                logo
 ```
 
 ### Lisans
 
-MIT. PDF'ler sistemde kurulu DejaVu fontlarını kullanır; fontlar pakete dahil değildir ve kendi lisanslarına tabidir.
+[MIT](LICENSE). PDF'ler sistemde kurulu DejaVu fontlarını kullanır; fontlar pakete dahil değildir ve kendi [lisanslarına](https://dejavu-fonts.github.io/License.html) tabidir.
